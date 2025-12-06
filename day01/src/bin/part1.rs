@@ -1,5 +1,40 @@
 fn process(input: &str) -> i32 {
-    todo!()
+    #[derive(PartialEq, Eq, PartialOrd, Ord)]
+    enum Dir {
+        Left,
+        Right,
+    }
+    let mut count = 0;
+    let mut position = 50;
+    for line in input.lines() {
+        let mut line_iter = line.chars();
+        let this_dir = match line_iter.next().unwrap() {
+            'L' => Dir::Left,
+            'R' => Dir::Right,
+            _ => panic!(),
+        };
+        let rest = line_iter.as_str();
+        let move_by = i32::from_str_radix(rest, 10).unwrap();
+
+        match this_dir {
+            Dir::Left => {
+                position += move_by;
+                while position > 99 {
+                    position -= 100;
+                }
+            }
+            Dir::Right => {
+                position -= move_by;
+                while position < 0 {
+                    position += 100;
+                }
+            }
+        }
+        if position == 0 {
+            count += 1;
+        }
+    }
+    count
 }
 
 fn main() {
@@ -23,6 +58,6 @@ mod tests {
     #[test]
     fn test() {
         let check = include_str!("../../../day01/check1.txt");
-        assert_eq!(process(check), 11)
+        assert_eq!(process(check), 3)
     }
 }
